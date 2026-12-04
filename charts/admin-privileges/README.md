@@ -1,6 +1,6 @@
 # admin-privileges
 
-![Version: 1.0.9](https://img.shields.io/badge/Version-1.0.9-informational?style=flat-square)
+![Version: 1.0.9](https://img.shields.io/badge/Version-1.0.10-informational?style=flat-square)
 
 Resources require admin privileged permission
 
@@ -34,6 +34,8 @@ helm install my-release datarobot-oss/admin-privileges -f values.yaml
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| covalentStorage.enabled | bool | `false` | Pre-create covalent's Workload Storage ClusterRole/Binding (`<namespace>-<serviceAccountName>-storage`) for installs that set covalent `workload.storage.enabled` with `installClusterRoles: false` |
+| covalentStorage.serviceAccountName | string | `"covalent-sa"` | covalent's ServiceAccount (covalent chart `serviceAccount.name`) |
 | namespaceOverride | string | `nil` | namespaceOverride |
 | serviceAccount.name | string | `"datarobot-installer"` | Service Account name |
 

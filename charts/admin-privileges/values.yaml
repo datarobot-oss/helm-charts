@@ -3,3 +3,8 @@ namespaceOverride:
 serviceAccount:
   # -- Service Account name
   name: datarobot-installer
+covalentStorage:
+  # -- Pre-create covalent's Workload Storage ClusterRole/Binding (`<namespace>-<serviceAccountName>-storage`) for installs that set covalent `workload.storage.enabled` with `installClusterRoles: false`
+  enabled: false
+  # -- covalent's ServiceAccount (covalent chart `serviceAccount.name`)
+  serviceAccountName: covalent-sa

@@ -1,0 +1,34 @@
+{{- if .Values.covalentStorage.enabled }}
+{{- $ns := include "admin-privileges.namespace" . }}
+{{- $name := printf "%s-%s-storage" $ns .Values.covalentStorage.serviceAccountName }}
+# covalent Workload Storage: adopts and deletes the PersistentVolume behind each Storage claim (cluster-scoped, so no Role can grant it).
+# Same name and rules as the covalent chart's storage-cluster-role.yaml, which skips it when installClusterRoles is false.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "admin-privileges.labels" . | nindent 4 }}
+rules:
+- apiGroups: [""]
+  resources: ["persistentvolumes"]
+  verbs: ["get", "list", "watch", "patch", "delete"]
+- apiGroups: ["storage.k8s.io"]
+  resources: ["storageclasses"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "admin-privileges.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}
+subjects:
+- kind: ServiceAccount
+  name: {{ .Values.covalentStorage.serviceAccountName }}
+  namespace: {{ $ns }}
+{{- end }}
